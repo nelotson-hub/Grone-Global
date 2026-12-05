@@ -22,6 +22,7 @@ import {
   PAINTS_SECTION_LINKS,
 } from './data/groneData';
 import { buildWhatsAppUrl } from './config/contactConfig';
+import { findPage, pageForPath, SITE_URL } from './data/pages';
 import { ContractingHomeView } from './components/HomePortalViews';
 import { PaintsHomeView } from './components/PaintsHomeView';
 import { AboutView, ServicesView } from './components/AboutAndServicesViews';
@@ -36,8 +37,10 @@ import {
 import { Footer } from './components/Footer';
 
 export default function App() {
-  const [subdivision, setSubdivision] = useState<SubdivisionMode>('paints');
-  const [activeView, setActiveView] = useState<NavView>('home');
+  const [subdivision, setSubdivision] = useState<SubdivisionMode>(
+    () => pageForPath(window.location.pathname).subdivision ?? 'paints'
+  );
+  const [activeView, setActiveView] = useState<NavView>(() => pageForPath(window.location.pathname).view);
   const [selectedOrderPaintType, setSelectedOrderPaintType] = useState<PaintTypeKey>('emulsion');
   const [isReloadingHome, setIsReloadingHome] = useState<boolean>(false);
   const [homeKey, setHomeKey] = useState<number>(1);
@@ -52,6 +55,34 @@ export default function App() {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Each page has its own address and search title: keep the address bar, tab title and meta tags in step with the page shown.
+  useEffect(() => {
+    const page = findPage(activeView, subdivision);
+    if (window.location.pathname !== page.path) {
+      const sameRoute = pageForPath(window.location.pathname) === page; // e.g. /about -> /about/
+      window.history[sameRoute ? 'replaceState' : 'pushState'](null, '', page.path);
+    }
+    document.title = page.title;
+    const url = SITE_URL + page.path;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', page.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', page.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', page.description);
+  }, [activeView, subdivision]);
+
+  // Browser back/forward buttons
+  useEffect(() => {
+    const onPop = () => {
+      const page = pageForPath(window.location.pathname);
+      setActiveView(page.view);
+      if (page.subdivision) setSubdivision(page.subdivision);
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
   const drawerRef = useRef<HTMLDivElement | null>(null);
@@ -197,7 +228,7 @@ export default function App() {
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8 py-3">
           <a
-            href="#home"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               handleHomeClick();

@@ -214,7 +214,7 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                 Grone Global Ltd · Grone Global Paints Direct Factory Order
               </p>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-0.5">
-                Order Now — Paint or Screeding &amp; Putty
+                Order Paint Online: Emulsion, Silk, Acrylic, Oil &amp; Screeding Putty
               </h1>
             </div>
           </div>

@@ -53,7 +53,7 @@ export const AboutView: React.FC<AboutViewProps> = ({
               </div>
             </div>
             <h1 className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 mt-2">
-              One Integrated Nigerian Powerhouse for Chemical Coatings &amp; Civil Engineering
+              About Grone Global Ltd: Nigerian Paint Manufacturer &amp; Contractor
             </h1>
             <p className="text-xs sm:text-base text-slate-600 mt-2.5 sm:mt-3 leading-relaxed">
               <strong className="text-slate-900">Grone Global Ltd</strong> is an integrated industrial manufacturing
@@ -325,7 +325,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({
             Grone Global Ltd · Integrated Service Portfolio
           </p>
           <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-1">
-            Specialized Services Across Both Subdivisions
+            Our Services: Paint Supply, Painting &amp; Construction in Nigeria
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl">
             Explore our core capabilities under <strong className="text-slate-900">Grone Global Paints</strong> and{' '}

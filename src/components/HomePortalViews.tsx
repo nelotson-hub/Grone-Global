@@ -67,7 +67,7 @@ export const ContractingHomeView: React.FC<ContractingHomeViewProps> = ({
                 className="font-extrabold tracking-tight text-white leading-[1.15]"
                 style={{ fontSize: 'clamp(1.45rem, 3vw, 2.75rem)' }}
               >
-                Local Procurement / Building Construction &amp; Civil Works — Led by Global Procurement.
+                Procurement from China &amp; Overseas, Building Construction &amp; Civil Works in Nigeria
               </h1>
 
               <p className="text-xs sm:text-base text-slate-300 mt-2.5 sm:mt-3 leading-relaxed max-w-2xl">

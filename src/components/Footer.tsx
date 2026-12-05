@@ -55,9 +55,9 @@ export const Footer: React.FC<FooterProps> = ({
                 </li>
               ))}
               <li>
-                <button type="button" onClick={() => onNavigate('order')} className={linkClass}>
+                <a href="/order-paint/" onClick={(e) => { e.preventDefault(); onNavigate('order'); }} className={linkClass}>
                   Order Online
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -67,14 +67,14 @@ export const Footer: React.FC<FooterProps> = ({
             <h3 className="text-xs font-bold text-white tracking-wider uppercase">Grone Global Ltd</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <button type="button" onClick={() => onNavigate('about')} className={linkClass}>
+                <a href="/about/" onClick={(e) => { e.preventDefault(); onNavigate('about'); }} className={linkClass}>
                   About Us
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => onNavigate('services')} className={linkClass}>
+                <a href="/services/" onClick={(e) => { e.preventDefault(); onNavigate('services'); }} className={linkClass}>
                   All Services
-                </button>
+                </a>
               </li>
               <li>
                 <button type="button" onClick={onOpenInstallment} className={linkClass}>
@@ -82,13 +82,11 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => onSwitchSubdivision('contracting')}
+                <a href="/contracting/" onClick={(e) => { e.preventDefault(); onSwitchSubdivision('contracting'); }}
                   className="text-[#5EEAD4] hover:text-white font-semibold transition-colors cursor-pointer text-left"
                 >
                   General Contracting &amp; International Procurement →
-                </button>
+                </a>
               </li>
             </ul>
           </div>
