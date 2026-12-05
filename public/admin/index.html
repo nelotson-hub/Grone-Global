@@ -4,8 +4,35 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Grone Global — Website Admin</title>
+    <title>Grone Global Admin</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Grone Global colours for Sveltia CMS. Only Sveltia's documented-style CSS variables (--sui-*) are
+         overridden, not its internal class names, so an update can at worst bring back the default blue.
+         html:root beats Sveltia's own :root rules, which load after this. -->
+    <style>
+      html:root {
+        --sui-base-hue: 222; /* greys tinted toward Grone navy #0F172A */
+        --sui-font-family-default: 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+      html:root[data-theme='light'] {
+        /* Grone orange, dark enough for white button text (about 5:1 contrast) */
+        --sui-primary-accent-color: hsl(26 90% 37%);
+        --sui-primary-accent-color-light: hsl(28 90% 42%);
+        --sui-primary-accent-color-dark: hsl(24 90% 32%);
+        --sui-primary-accent-color-text: hsl(26 90% 35%);
+        --sui-primary-accent-color-inverted: hsl(0 0% 100%);
+      }
+      html:root[data-theme='dark'] {
+        --sui-primary-accent-color: hsl(26 90% 40%);
+        --sui-primary-accent-color-light: hsl(28 90% 45%);
+        --sui-primary-accent-color-dark: hsl(24 90% 35%);
+        --sui-primary-accent-color-text: hsl(36 95% 60%);
+        --sui-primary-accent-color-inverted: hsl(0 0% 100%);
+      }
+    </style>
   </head>
   <body>
     <!-- Sveltia CMS (https://sveltiacms.app). Settings are in config.yml next to this file.

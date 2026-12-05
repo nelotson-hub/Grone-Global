@@ -36,6 +36,7 @@ export interface SiteContent {
   hero: { eyebrow: string; headline: string; subheadline: string };
   lineup: { photo: string; photoAlt: string; eyebrow: string; heading: string; text: string; points: string[] };
   services: { eyebrow: string; heading: string; cards: { title: string; body: string }[] };
+  photos: Record<string, string>;
 }
 
 // "+234 814 765 0319" or "0814 765 0319" -> "+2348147650319"
@@ -66,6 +67,7 @@ export function validateContent(site: SiteContent, products: ProductEntry[]): st
   }
   text(site.hero?.headline, 'Homepage headline');
   text(site.lineup?.photo, 'Bucket section photo');
+  for (const [k, v] of Object.entries(site.photos ?? {})) text(v, `Photo "${k}"`);
   if ((site.services?.cards?.length ?? 0) !== 3) errors.push('Services must have exactly 3 cards');
 
   const visible = (products ?? []).filter((p) => !p.hidden);

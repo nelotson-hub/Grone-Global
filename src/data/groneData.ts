@@ -1,16 +1,5 @@
-import heroPaintShowcaseImg from '../assets/images/hero_painters_grone_clean_1795526917432.webp';
-import heroContractingSiteImg from '../assets/images/hero_contracting_site_1793881011097.webp';
-import globalEvProcurementImg from '../assets/images/african_china_ev_procurement_1795522392960.webp';
-import globalShippingDockImg from '../assets/images/dockyard_with_grone_logo_1795526824209.webp';
-import chinaEvEbikePartnersImg from '../assets/images/china_ev_ebike_partners_1795525214021.webp';
-import industrialSolarEquipmentImg from '../assets/images/industrial_solar_equipment_1795525212726.webp';
-import gadgetsAccessoriesExportImg from '../assets/images/china_agent_with_logo_1795526824111.webp';
-import buildingMaterialsWarehouseImg from '../assets/images/nigerian_warehouse_engineers_1795525866761.webp';
-import paintBucketsCollectionImg from '../assets/images/paint_buckets_with_logo_1795526824577.webp';
-import paintersAtWorkImg from '../assets/images/commercial_painters_clean_1795526915535.webp';
-import paintLabFormulationImg from '../assets/images/paint_lab_african_team_1795515422915.webp';
-import screedingPuttyProductionImg from '../assets/images/screeding_bucket_logo_1795526917500.webp';
 import productsContent from '../content/products.json';
+import site from '../content/site.json';
 import { PRODUCT_CATEGORIES, ProductCategory, ProductEntry, productKey } from '../content/schema';
 
 export type SubdivisionMode = 'paints' | 'contracting';
@@ -66,20 +55,8 @@ export interface OrderCartItem {
 export const BRAND_LOGO_URL =
   '/assets/grone-logo.webp';
 
-export const IMAGES = {
-  heroPaintShowcase: heroPaintShowcaseImg,
-  heroContractingSite: heroContractingSiteImg,
-  globalEvProcurement: globalEvProcurementImg,
-  globalShippingDock: globalShippingDockImg,
-  chinaEvEbikePartners: chinaEvEbikePartnersImg,
-  industrialSolarEquipment: industrialSolarEquipmentImg,
-  gadgetsAccessoriesExport: gadgetsAccessoriesExportImg,
-  buildingMaterialsWarehouse: buildingMaterialsWarehouseImg,
-  paintBucketsCollection: paintBucketsCollectionImg,
-  paintersAtWork: paintersAtWorkImg,
-  paintLabFormulation: paintLabFormulationImg,
-  screedingPuttyProduction: screedingPuttyProductionImg,
-};
+// Photos come from src/content/site.json (replaceable at /admin); the files live in public/uploads.
+export const IMAGES = site.photos;
 
 // Products come from src/content/products.json (edited at /admin). Hidden products are left out everywhere.
 export const PAINT_FINISHES: Record<PaintTypeKey, PaintFinishSpec> = Object.fromEntries(

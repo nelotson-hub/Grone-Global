@@ -13,6 +13,7 @@ backend:
   commit_messages:
     update: 'Admin: update {{slug}}'
 
+app_title: Grone Global Admin
 site_url: https://gronegloballtd.com
 display_url: https://gronegloballtd.com
 logo:
@@ -111,6 +112,21 @@ collections:
                 fields:
                   - { name: title, label: Title, widget: string }
                   - { name: body, label: Text, widget: text }
+          - name: photos
+            label: Photos around the website
+            widget: object
+            hint: 'Upload straight from your phone: photos are converted and shrunk automatically. Landscape photos work best.'
+            fields:
+              - { name: heroPaintShowcase, label: 'Paints homepage — still image shown before the hero video plays', widget: image, hint: 'Also shown to visitors whose phones block autoplay video.' }
+              - { name: paintBucketsCollection, label: 'Services — Contract Paint Production', widget: image }
+              - { name: screedingPuttyProduction, label: 'Services — Screeding & Putty Production', widget: image }
+              - { name: paintersAtWork, label: 'Services — Contract Painting', widget: image }
+              - { name: paintLabFormulation, label: 'Services — Paint & Putty Tutorials, and the About page', widget: image, hint: 'This one photo appears in both places.' }
+              - { name: globalShippingDock, label: 'Contracting homepage — main photo', widget: image }
+              - { name: chinaEvEbikePartners, label: 'Procurement — Electric Vehicles, Bikes & Scooters', widget: image }
+              - { name: industrialSolarEquipment, label: 'Procurement — Industrial & Solar Equipment', widget: image }
+              - { name: gadgetsAccessoriesExport, label: 'Procurement — Accessories & Gadgets', widget: image }
+              - { name: buildingMaterialsWarehouse, label: 'Procurement — Nigerian Building Materials', widget: image }
 
       - name: products
         label: Products & prices

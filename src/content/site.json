@@ -47,5 +47,17 @@
         "body": "Vetted crews handling screeding, priming, and full interior and exterior painting for estates, offices and homes."
       }
     ]
+  },
+  "photos": {
+    "heroPaintShowcase": "/uploads/paints-hero-painters.webp",
+    "paintBucketsCollection": "/uploads/service-paint-production.webp",
+    "screedingPuttyProduction": "/uploads/service-screeding-putty.webp",
+    "paintersAtWork": "/uploads/service-painting.webp",
+    "paintLabFormulation": "/uploads/service-paint-lab.webp",
+    "globalShippingDock": "/uploads/contracting-shipping-dock.webp",
+    "chinaEvEbikePartners": "/uploads/procurement-electric-vehicles.webp",
+    "industrialSolarEquipment": "/uploads/procurement-solar-equipment.webp",
+    "gadgetsAccessoriesExport": "/uploads/procurement-gadgets.webp",
+    "buildingMaterialsWarehouse": "/uploads/procurement-building-materials.webp"
   }
 }

@@ -32,6 +32,7 @@ assert.ok(bad({}, [{ ...products[0], category: 'Roofing' }]), 'unknown category'
 assert.ok(bad({ contact: { ...site.contact, whatsappNumber: '+234 814 765 0319' } }, products), 'WhatsApp with + and spaces');
 assert.ok(bad({ contact: { ...site.contact, email: 'not-an-email' } }, products), 'bad email');
 assert.ok(bad({ social: { instagram: 'instagram.com/grone' } }, products), 'social link without https');
+assert.ok(bad({ photos: { ...site.photos, globalShippingDock: '' } }, products), 'photo removed');
 assert.equal(productKey('Screeding & Putty'), 'screeding-putty');
 
 console.log('estimatePaint and content checks: all passed');
