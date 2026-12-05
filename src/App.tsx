@@ -17,6 +17,7 @@ import {
   SubdivisionMode,
   NavView,
   PaintTypeKey,
+  DEFAULT_PAINT_KEY,
   BRAND_LOGO_URL,
   IMAGES,
   PAINTS_SECTION_LINKS,
@@ -41,7 +42,7 @@ export default function App() {
     () => pageForPath(window.location.pathname).subdivision ?? 'paints'
   );
   const [activeView, setActiveView] = useState<NavView>(() => pageForPath(window.location.pathname).view);
-  const [selectedOrderPaintType, setSelectedOrderPaintType] = useState<PaintTypeKey>('emulsion');
+  const [selectedOrderPaintType, setSelectedOrderPaintType] = useState<PaintTypeKey>(DEFAULT_PAINT_KEY);
   const [isReloadingHome, setIsReloadingHome] = useState<boolean>(false);
   const [homeKey, setHomeKey] = useState<number>(1);
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
@@ -158,7 +159,7 @@ export default function App() {
     [handleHomeClick]
   );
 
-  const handleOrderPaintWithFinish = useCallback((finish: PaintTypeKey = 'emulsion') => {
+  const handleOrderPaintWithFinish = useCallback((finish: PaintTypeKey = DEFAULT_PAINT_KEY) => {
     setDrawerOpen(false);
     setSelectedOrderPaintType(finish);
     setActiveView('order');

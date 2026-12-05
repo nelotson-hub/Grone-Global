@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import {
   BucketSizeKey,
+  DEFAULT_PAINT_KEY,
   IMAGES,
   PAINT_CATALOG_TABS,
   PAINT_FINISHES,
@@ -31,6 +32,7 @@ import {
   WHATSAPP_NUMBER,
   buildWhatsAppUrl,
 } from '../config/contactConfig';
+import site from '../content/site.json';
 
 const HERO_VIDEO_URL = '/assets/media/grone-paints-hero.mp4';
 const WHATSAPP_READY = /^\d{8,15}$/.test(WHATSAPP_NUMBER);
@@ -71,7 +73,7 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
   // Estimator
   const [measureBy, setMeasureBy] = useState<'area' | 'rooms'>('area');
   const [measureValue, setMeasureValue] = useState('');
-  const [estFinish, setEstFinish] = useState<PaintTypeKey>('emulsion');
+  const [estFinish, setEstFinish] = useState<PaintTypeKey>(DEFAULT_PAINT_KEY);
   const [coats, setCoats] = useState(2);
 
   // Quote form
@@ -91,7 +93,7 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
 
   const measure = Math.max(0, Number(measureValue) || 0);
   const areaM2 = measureBy === 'rooms' ? measure * WALL_AREA_PER_ROOM_M2 : measure;
-  const estimate = estimatePaint(areaM2, estFinish, coats);
+  const estimate = estimatePaint(areaM2, PAINT_FINISHES[estFinish].estimatorCoverageM2PerLitre, coats);
   const estimateCost =
     estimate.buckets20 * PAINT_FINISHES[estFinish].prices['20L'] + estimate.buckets4 * PAINT_FINISHES[estFinish].prices['4L'];
 
@@ -173,14 +175,13 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
 
         <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-12 sm:pb-16">
           <p className="text-[11px] sm:text-xs font-bold tracking-[0.18em] text-[#5EEAD4] uppercase">
-            Factory-Direct Paint Manufacturing • Supply • Application
+            {site.hero.eyebrow}
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.05]">
-            Industrial-Grade Paints. Manufactured &amp; Applied.
+            {site.hero.headline}
           </h1>
           <p className="mt-5 max-w-2xl text-base sm:text-lg text-slate-200 leading-relaxed">
-            From our production floor to your project site—nationwide bulk supply, custom batch tinting, and vetted
-            painting crews for developers, contractors, and homeowners.
+            {site.hero.subheadline}
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <button
@@ -192,7 +193,7 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
             </button>
             <button
               type="button"
-              onClick={() => onOrderPaint('emulsion')}
+              onClick={() => onOrderPaint(DEFAULT_PAINT_KEY)}
               className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/40 text-white text-sm font-bold backdrop-blur-sm transition-colors cursor-pointer"
             >
               Order Now
@@ -206,10 +207,8 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="relative rounded-2xl overflow-hidden bg-[#0F172A] shadow-xl aspect-[4/3]">
             <img
-              src={IMAGES.paintProductLineup}
-              alt="Grone Global Paints Emulsion, Acrylic, Screeding Paste, Oil Paint and Silk buckets in front of the production line"
-              width={938}
-              height={1080}
+              src={site.lineup.photo}
+              alt={site.lineup.photoAlt}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-[center_75%]"
@@ -226,20 +225,15 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
           </div>
 
           <div>
-            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#0D9488]">Made in our own factory</p>
+            <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#0D9488]">{site.lineup.eyebrow}</p>
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-              One factory. Every bucket, the same colour.
+              {site.lineup.heading}
             </h2>
             <p className="mt-4 text-slate-600 leading-relaxed">
-              Grone Global Paints manufactures every bucket in-house, so the shade you approve on the first wall is the
-              shade on the last—across hundreds of buckets for a full estate.
+              {site.lineup.text}
             </p>
             <ul className="mt-6 space-y-3 text-sm text-slate-700">
-              {[
-                'Consistent colour batching for real estate and multi-unit projects',
-                'Formulated for Nigerian heat, humidity and heavy rain',
-                'Convenient 4L and 20L buckets for homeowners and contractors',
-              ].map((point) => (
+              {site.lineup.points.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-5 h-5 text-[#0D9488] shrink-0" />
                   <span>{point}</span>
@@ -261,28 +255,14 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
       {/* SECTION 3: What we do */}
       <section id="paint-services" className="scroll-mt-20 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#0D9488]">What we do</p>
+          <p className="text-xs font-bold tracking-[0.16em] uppercase text-[#0D9488]">{site.services.eyebrow}</p>
           <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F172A]">
-            Production, supply and application under one roof
+            {site.services.heading}
           </h2>
           <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Factory,
-                title: 'Factory Paint Production & Custom Tinting',
-                body: 'High-opacity interior emulsions, silk finishes, weather-resistant exteriors, and exact colour matching.',
-              },
-              {
-                icon: Truck,
-                title: 'Nationwide Bulk Supply',
-                body: 'Factory-direct volume pricing and scheduled site delivery for developers, contractors and distributors across Nigeria.',
-              },
-              {
-                icon: PaintRoller,
-                title: 'Professional Painting & Surface Prep',
-                body: 'Vetted crews handling screeding, priming, and full interior and exterior painting for estates, offices and homes.',
-              },
-            ].map(({ icon: Icon, title, body }) => (
+            {site.services.cards.map(({ title, body }, n) => {
+              const Icon = [Factory, Truck, PaintRoller][n] ?? Factory;
+              return (
               <div key={title} className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6">
                 <div className="w-11 h-11 rounded-xl bg-[#0F172A] text-[#5EEAD4] flex items-center justify-center">
                   <Icon className="w-5 h-5" />
@@ -290,7 +270,8 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
                 <h3 className="mt-5 text-lg font-bold text-[#0F172A]">{title}</h3>
                 <p className="mt-2 text-sm text-slate-600 leading-relaxed">{body}</p>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -532,7 +513,7 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
               {buyerType === 'Homeowner Retail Order' && (
                 <p className="mt-2 text-xs text-slate-600">
                   Prefer to pay online?{' '}
-                  <button type="button" onClick={() => onOrderPaint('emulsion')} className="font-bold text-[#0284C7] underline cursor-pointer">
+                  <button type="button" onClick={() => onOrderPaint(DEFAULT_PAINT_KEY)} className="font-bold text-[#0284C7] underline cursor-pointer">
                     Use the Order page
                   </button>
                   .

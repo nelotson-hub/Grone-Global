@@ -1,0 +1,51 @@
+{
+  "contact": {
+    "phoneDisplay": "+234 814 765 0319",
+    "whatsappNumber": "2348147650319",
+    "whatsappLink": "https://wa.me/message/QCYVYDS3JX2TO1",
+    "email": "gronegloballtd@gmail.com",
+    "streetAddress": "Obama Liquid, Alakahia",
+    "city": "Port Harcourt",
+    "state": "Rivers"
+  },
+  "social": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
+  },
+  "hero": {
+    "eyebrow": "Factory-Direct Paint Manufacturing • Supply • Application",
+    "headline": "Industrial-Grade Paints. Manufactured & Applied.",
+    "subheadline": "From our production floor to your project site—nationwide bulk supply, custom batch tinting, and vetted painting crews for developers, contractors, and homeowners."
+  },
+  "lineup": {
+    "photo": "/uploads/grone-paint-product-lineup.webp",
+    "photoAlt": "Grone Global Paints Emulsion, Acrylic, Screeding Paste, Oil Paint and Silk buckets in front of the production line",
+    "eyebrow": "Made in our own factory",
+    "heading": "One factory. Every bucket, the same colour.",
+    "text": "Grone Global Paints manufactures every bucket in-house, so the shade you approve on the first wall is the shade on the last—across hundreds of buckets for a full estate.",
+    "points": [
+      "Consistent colour batching for real estate and multi-unit projects",
+      "Formulated for Nigerian heat, humidity and heavy rain",
+      "Convenient 4L and 20L buckets for homeowners and contractors"
+    ]
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "Production, supply and application under one roof",
+    "cards": [
+      {
+        "title": "Factory Paint Production & Custom Tinting",
+        "body": "High-opacity interior emulsions, silk finishes, weather-resistant exteriors, and exact colour matching."
+      },
+      {
+        "title": "Nationwide Bulk Supply",
+        "body": "Factory-direct volume pricing and scheduled site delivery for developers, contractors and distributors across Nigeria."
+      },
+      {
+        "title": "Professional Painting & Surface Prep",
+        "body": "Vetted crews handling screeding, priming, and full interior and exterior painting for estates, offices and homes."
+      }
+    ]
+  }
+}

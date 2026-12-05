@@ -10,24 +10,19 @@ import paintBucketsCollectionImg from '../assets/images/paint_buckets_with_logo_
 import paintersAtWorkImg from '../assets/images/commercial_painters_clean_1795526915535.webp';
 import paintLabFormulationImg from '../assets/images/paint_lab_african_team_1795515422915.webp';
 import screedingPuttyProductionImg from '../assets/images/screeding_bucket_logo_1795526917500.webp';
-import paintProductLineupImg from '../assets/images/grone_paint_product_lineup.webp';
+import productsContent from '../content/products.json';
+import { PRODUCT_CATEGORIES, ProductCategory, ProductEntry, productKey } from '../content/schema';
 
 export type SubdivisionMode = 'paints' | 'contracting';
 export type NavView = 'home' | 'about' | 'services' | 'order';
-export type PaintTypeKey = 'emulsion' | 'acrylic' | 'silk' | 'oil' | 'screeding';
+export type PaintTypeKey = string; // a product key, made from the product name in src/content/products.json
 export type BucketSizeKey = '4L' | '20L';
-
-export const PAINT_ORDER_KEYS: PaintTypeKey[] = [
-  'emulsion',
-  'acrylic',
-  'silk',
-  'oil',
-  'screeding',
-];
 
 export interface PaintFinishSpec {
   id: PaintTypeKey;
   name: string;
+  category: ProductCategory;
+  estimatorCoverageM2PerLitre: number;
   subtitle: string;
   sheenLevel: string;
   coveragePerLitre: string;
@@ -84,101 +79,23 @@ export const IMAGES = {
   paintersAtWork: paintersAtWorkImg,
   paintLabFormulation: paintLabFormulationImg,
   screedingPuttyProduction: screedingPuttyProductionImg,
-  paintProductLineup: paintProductLineupImg,
 };
 
-export const PAINT_FINISHES: Record<PaintTypeKey, PaintFinishSpec> = {
-  emulsion: {
-    id: 'emulsion',
-    name: 'Emulsion Paint',
-    subtitle: 'Economical Breathable Water-Based Architectural Coating',
-    sheenLevel: 'Soft Flat-Chalky Finish (5–8% Gloss)',
-    coveragePerLitre: '10–12 m² per litre (2 coats)',
-    dryingTime: 'Touch dry in 35 mins · Recoat in 2 hours',
-    scrubResistance: '3,500+ wet scrub cycles · Anti-fungal tropical guard',
-    applicationAreas: 'Interior ceilings, rental apartments, large housing estates, and general masonry walls',
-    shortNote:
-      'Water-based, fast-drying, low-odor wall paint suspended in acrylic emulsion resin. Breathable and cost-effective for covering large residential and estate masonry surfaces quickly.',
-    prices: {
-      '4L': 3000,
-      '20L': 12500,
-    },
-    description:
-      'Formulated by Grone Global Paints with high-titanium dioxide dispersion and acrylic copolymer binders for strong hiding power, easy roller flow, and reliable breathability in humid tropical climates.',
-  },
-  acrylic: {
-    id: 'acrylic',
-    name: 'Acrylic Paint',
-    subtitle: 'Durable Water-Based Acrylic Wall Coating for Interior & Exterior',
-    sheenLevel: 'Smooth Low-Sheen Finish',
-    coveragePerLitre: '10–12 m² per litre (2 coats)',
-    dryingTime: 'Touch dry in 1 hour · Recoat in 2–3 hours',
-    scrubResistance: 'Washable · Weather & fade resistant',
-    applicationAreas: 'Exterior facades, fences, interior walls, offices, and high-humidity areas',
-    shortNote:
-      'Tough water-based acrylic coating with strong adhesion and colour retention. Stands up to rain, sun, and regular washing on both interior and exterior walls.',
-    prices: {
-      '4L': 3500,
-      '20L': 15000,
-    },
-    description:
-      'Made by Grone Global Paints with pure acrylic binders for lasting colour, good hiding power, and dependable protection in Nigeria’s hot, humid climate.',
-  },
-  silk: {
-    id: 'silk',
-    name: 'Silk Paint',
-    subtitle: 'Washable Luxury Mid-Sheen Satin Elastomeric Finish',
-    sheenLevel: 'Lustrous Silk Satin (20–25% Gloss)',
-    coveragePerLitre: '13–15 m² per litre (2 coats)',
-    dryingTime: 'Touch dry in 45 mins · Recoat in 3 hours',
-    scrubResistance: '10,000+ wet scrub cycles · Stain & moisture repellent',
-    applicationAreas: 'High-traffic hallways, hotel lobbies, executive lounges, kitchens, and luxury residences',
-    shortNote:
-      'Smooth mid-sheen satin coating that reflects soft architectural light and forms a sealed, wipe-clean surface—ideal for busy corridors, kitchens, kids’ rooms, and commercial lobbies.',
-    prices: {
-      '4L': 20000,
-      '20L': 70000,
-    },
-    description:
-      'Engineered with pure cross-linking acrylic emulsion that reflects natural architectural light while allowing effortless wipe-down of stains, scuff marks, and tropical dust.',
-  },
-  oil: {
-    id: 'oil',
-    name: 'Oil Paint',
-    subtitle: 'Heavy-Duty High-Gloss Alkyd Enamel & Weather Shield',
-    sheenLevel: 'Mirror High-Gloss Enamel (85%+ Gloss)',
-    coveragePerLitre: '14–16 m² per litre (per coat)',
-    dryingTime: 'Touch dry in 3 hours · Hard cure in 12 hours',
-    scrubResistance: 'Industrial solvent, UV & corrosion resistant',
-    applicationAreas: 'Structural steelwork, metal gates, wooden doors, skirting boards, dado rails, and exterior facades',
-    shortNote:
-      'Solvent-based alkyd enamel that cures into a rock-hard, mirror-gloss protective armor. Resists rust, impact, moisture, and harsh sun on metal gates, timber doors, trim, and wet-zone walls.',
-    prices: {
-      '4L': 15000,
-      '20L': 80000,
-    },
-    description:
-      'Industrial-strength alkyd resin coating crafted by Grone Global Paints to form an impenetrable, mirror-smooth protective film against torrential rain, coastal salinity, and abrasion.',
-  },
-  screeding: {
-    id: 'screeding',
-    name: 'Screeding & Putty',
-    subtitle: 'Ultra-White Acrylic Wall Screeding Paste & Skim-Coat Putty',
-    sheenLevel: 'Smooth Paint-Ready Sandable Plaster Base (0% Gloss)',
-    coveragePerLitre: '18–22 m² per 20L bucket (2 skim coats)',
-    dryingTime: 'Touch dry in 45 mins · Sand & prime in 4 hours',
-    scrubResistance: 'High-adhesion acrylic polymer binder · Zero flaking or chalking',
-    applicationAreas: 'Raw cement plaster walls, interior/exterior masonry leveling, crack filling, and mirror-smooth wall prep before painting',
-    shortNote:
-      'Ready-to-use, polymer-modified ultra-white acrylic wall screeding paste & skim putty. Levels rough masonry and fills pores into a glass-smooth finish while reducing paint consumption by up to 25%.',
-    prices: {
-      '4L': 4000,
-      '20L': 17000,
-    },
-    description:
-      'Manufactured by Grone Global Paints in 4-Litre and 20-Litre plastic buckets, our high-density acrylic wall screeding putty bonds permanently to sand-cement plaster, eliminating pinholes and preparing walls for Emulsion, Acrylic, or Silk finishes.',
-  },
-};
+// Products come from src/content/products.json (edited at /admin). Hidden products are left out everywhere.
+export const PAINT_FINISHES: Record<PaintTypeKey, PaintFinishSpec> = Object.fromEntries(
+  (productsContent.products as ProductEntry[])
+    .filter((p) => !p.hidden)
+    .map((p) => [
+      productKey(p.name),
+      { ...p, id: productKey(p.name), prices: { '4L': p.price4L, '20L': p.price20L } },
+    ])
+);
+
+export const PAINT_ORDER_KEYS: PaintTypeKey[] = Object.keys(PAINT_FINISHES);
+export const DEFAULT_PAINT_KEY: PaintTypeKey = PAINT_ORDER_KEYS[0];
+
+// Surface-prep products (screeding, putty) get grades instead of colour swatches in the order form.
+export const isPrepProduct = (key: PaintTypeKey) => PAINT_FINISHES[key]?.category === 'Surface Prep';
 
 // Drawer and footer shortcuts into the Paints homepage sections (the ids live in PaintsHomeView).
 export const PAINTS_SECTION_LINKS = [
@@ -189,11 +106,10 @@ export const PAINTS_SECTION_LINKS = [
   { id: 'request-quote', label: 'Request a Quote' },
 ];
 
-export const PAINT_CATALOG_TABS: { label: string; keys: PaintTypeKey[] }[] = [
-  { label: 'Interior Finishes', keys: ['emulsion', 'silk'] },
-  { label: 'Exterior & Weather', keys: ['acrylic', 'oil'] },
-  { label: 'Surface Prep', keys: ['screeding'] },
-];
+export const PAINT_CATALOG_TABS: { label: string; keys: PaintTypeKey[] }[] = PRODUCT_CATEGORIES.map((label) => ({
+  label,
+  keys: PAINT_ORDER_KEYS.filter((k) => PAINT_FINISHES[k].category === label),
+})).filter((tab) => tab.keys.length > 0);
 
 export const SCREEDING_GRADES: ScreedingGradeOption[] = [
   { code: 'GP-INT', name: 'Ultra-White Interior Acrylic Screeding Putty', hex: '#F9F9F7', usage: 'Living rooms, bedrooms, ceilings & offices' },

@@ -30,31 +30,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Fonts load without blocking the first paint -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-    <!-- Business details for Google and AI search. Keep the address in step with src/config/contactConfig.ts -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://gronegloballtd.com/#business",
-      "name": "Grone Global Ltd",
-      "alternateName": "Grone Global Paints",
-      "url": "https://gronegloballtd.com/",
-      "logo": "https://gronegloballtd.com/icon-512.png",
-      "image": "https://gronegloballtd.com/og-image.jpg",
-      "description": "Paint manufacturer in Port Harcourt, Nigeria: emulsion, silk, acrylic, oil paint and screeding putty in 4L and 20L buckets, nationwide bulk supply and professional painting. Also general contracting and international procurement.",
-      "telephone": "+2348147650319",
-      "email": "gronegloballtd@gmail.com",
-      "priceRange": "₦3,000 – ₦80,000",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Obama Liquid, Alakahia",
-        "addressLocality": "Port Harcourt",
-        "addressRegion": "Rivers",
-        "addressCountry": "NG"
-      },
-      "areaServed": "NG"
-    }
-    </script>
+    <!-- Business details for Google and AI search: filled in at build time from src/content (see vite.config.ts) -->
+    <!--business-schema-->
   </head>
   <body class="bg-[#FAF8F5] text-slate-900 antialiased selection:bg-amber-700 selection:text-white">
     <!-- Google Tag Manager (noscript) -->

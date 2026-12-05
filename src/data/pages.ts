@@ -48,7 +48,7 @@ export const PAGES: SitePage[] = [
     view: 'order',
     title: 'Buy Paint Online in Nigeria: 4L & 20L Buckets | Grone Global',
     description:
-      'Order emulsion, silk, acrylic, oil paint and screeding putty in 4L and 20L buckets straight from the factory. Prices from ₦3,000, with delivery across Nigeria.',
+      'Order emulsion, silk, acrylic, oil paint and screeding putty in 4L and 20L buckets straight from the factory, with delivery across Nigeria.',
   },
 ];
 

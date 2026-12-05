@@ -1,17 +1,37 @@
-﻿// Self-check for estimatePaint: run with `node <this file>` (Node strips TS types).
+﻿// Self-check for estimatePaint and the content validator: run with `node src/data/paintEstimator.check.ts`.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { estimatePaint } from './paintEstimator.ts';
+import { validateContent, productKey } from '../content/schema.ts';
 
-// 100 m2, emulsion (10 m2/L), 2 coats -> 20 L -> exactly one 20L bucket
-assert.deepEqual(estimatePaint(100, 'emulsion', 2), { litres: 20, buckets20: 1, buckets4: 0 });
+// 100 m2 at 10 m2/L (emulsion), 2 coats -> 20 L -> exactly one 20L bucket
+assert.deepEqual(estimatePaint(100, 10, 2), { litres: 20, buckets20: 1, buckets4: 0 });
 // 50 m2, 2 coats -> 10 L -> three 4L buckets (12 L)
-assert.deepEqual(estimatePaint(50, 'emulsion', 2), { litres: 10, buckets20: 0, buckets4: 3 });
+assert.deepEqual(estimatePaint(50, 10, 2), { litres: 10, buckets20: 0, buckets4: 3 });
 // 85 m2, 2 coats -> 17 L -> five 4L would cost more, so one 20L
-assert.deepEqual(estimatePaint(85, 'emulsion', 2), { litres: 17, buckets20: 1, buckets4: 0 });
-// 130 m2, silk (13 m2/L), 1 coat -> 10 L
-assert.deepEqual(estimatePaint(130, 'silk', 1), { litres: 10, buckets20: 0, buckets4: 3 });
+assert.deepEqual(estimatePaint(85, 10, 2), { litres: 17, buckets20: 1, buckets4: 0 });
+// 130 m2 at 13 m2/L (silk), 1 coat -> 10 L
+assert.deepEqual(estimatePaint(130, 13, 1), { litres: 10, buckets20: 0, buckets4: 3 });
 // zero area -> nothing
-assert.deepEqual(estimatePaint(0, 'oil', 2), { litres: 0, buckets20: 0, buckets4: 0 });
-console.log('estimatePaint: all checks passed');
+assert.deepEqual(estimatePaint(0, 14, 2), { litres: 0, buckets20: 0, buckets4: 0 });
 
+// The real content files must pass
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../content/${f}`, import.meta.url), 'utf8'));
+const site = read('site.json');
+const { products } = read('products.json');
+assert.deepEqual(validateContent(site, products), []);
 
+// Bad edits are caught
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const bad = (s: object, p: any[]) => validateContent({ ...site, ...s }, p).length > 0;
+assert.ok(bad({}, products.map((p: object) => ({ ...p, hidden: true }))), 'all products hidden');
+assert.ok(bad({}, [{ ...products[0], price20L: 0 }]), 'zero price');
+assert.ok(bad({}, [{ ...products[0], price4L: '3000' }]), 'price as text');
+assert.ok(bad({}, [products[0], { ...products[1], name: products[0].name.toUpperCase() }]), 'duplicate name');
+assert.ok(bad({}, [{ ...products[0], category: 'Roofing' }]), 'unknown category');
+assert.ok(bad({ contact: { ...site.contact, whatsappNumber: '+234 814 765 0319' } }, products), 'WhatsApp with + and spaces');
+assert.ok(bad({ contact: { ...site.contact, email: 'not-an-email' } }, products), 'bad email');
+assert.ok(bad({ social: { instagram: 'instagram.com/grone' } }, products), 'social link without https');
+assert.equal(productKey('Screeding & Putty'), 'screeding-putty');
+
+console.log('estimatePaint and content checks: all passed');

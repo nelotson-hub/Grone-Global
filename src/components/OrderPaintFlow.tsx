@@ -15,6 +15,8 @@ import {
   CURATED_SWATCHES,
   SCREEDING_GRADES,
   PaintTypeKey,
+  DEFAULT_PAINT_KEY,
+  isPrepProduct,
   BucketSizeKey,
   OrderCartItem,
   formatNaira,
@@ -29,22 +31,20 @@ interface OrderPaintFlowProps {
 }
 
 export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
-  initialPaintType = 'emulsion',
+  initialPaintType = DEFAULT_PAINT_KEY,
   onOpenInstallmentModal,
   onOpenContactModal,
 }) => {
   const todayStr = new Date().toISOString().split('T')[0];
 
   // Step 1 form states (preserved across Back navigation)
-  const [paintType, setPaintType] = useState<PaintTypeKey>(initialPaintType);
+  // A product hidden at /admin since the link was clicked falls back to the first product.
+  const startKey = PAINT_FINISHES[initialPaintType] ? initialPaintType : DEFAULT_PAINT_KEY;
+  const [paintType, setPaintType] = useState<PaintTypeKey>(startKey);
   const [colorSpec, setColorSpec] = useState<string>(
-    initialPaintType === 'screeding'
-      ? 'Ultra-White Interior Acrylic Screeding Putty (GP-INT)'
-      : 'Warm Alabaster (GR-101)'
+    isPrepProduct(startKey) ? 'Ultra-White Interior Acrylic Screeding Putty (GP-INT)' : 'Warm Alabaster (GR-101)'
   );
-  const [selectedHex, setSelectedHex] = useState<string>(
-    initialPaintType === 'screeding' ? '#F9F9F7' : '#F3EFE6'
-  );
+  const [selectedHex, setSelectedHex] = useState<string>(isPrepProduct(startKey) ? '#F9F9F7' : '#F3EFE6');
   const [bucketSize, setBucketSize] = useState<BucketSizeKey>('20L');
   const [quantity, setQuantity] = useState<number>(4);
   const [additionalItems, setAdditionalItems] = useState<OrderCartItem[]>([]);
@@ -56,6 +56,9 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
   const [sent, setSent] = useState<boolean>(false);
 
   const currentPaintSpec = PAINT_FINISHES[paintType];
+  const isPrep = isPrepProduct(paintType);
+  const paintKeys = PAINT_ORDER_KEYS.filter((k) => !isPrepProduct(k));
+  const prepKeys = PAINT_ORDER_KEYS.filter((k) => isPrepProduct(k));
   const currentUnitPrice = currentPaintSpec.prices[bucketSize];
   const currentItemSubtotal = currentUnitPrice * quantity;
 
@@ -69,10 +72,10 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
 
   const handleSelectPaintType = (key: PaintTypeKey) => {
     setPaintType(key);
-    if (key === 'screeding') {
+    if (isPrepProduct(key) && !isPrep) {
       setColorSpec('Ultra-White Interior Acrylic Screeding Putty (GP-INT)');
       setSelectedHex('#F9F9F7');
-    } else if (paintType === 'screeding') {
+    } else if (!isPrepProduct(key) && isPrep) {
       setColorSpec('Warm Alabaster (GR-101)');
       setSelectedHex('#F3EFE6');
     }
@@ -203,16 +206,15 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                 </div>
 
                 {/* Primary 2-Way Toggle: Order Paint vs Order Putty */}
+                {paintKeys.length > 0 && prepKeys.length > 0 && (
                 <div className="inline-flex items-center p-1 bg-stone-100 border border-stone-200 rounded-xl self-start shrink-0">
                   <button
                     type="button"
                     onClick={() => {
-                      if (paintType === 'screeding') {
-                        handleSelectPaintType('emulsion');
-                      }
+                      if (isPrep) handleSelectPaintType(paintKeys[0]);
                     }}
                     className={`px-4 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                      paintType !== 'screeding'
+                      !isPrep
                         ? 'bg-slate-900 text-white shadow-xs'
                         : 'text-slate-700 hover:text-slate-900'
                     }`}
@@ -221,9 +223,11 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleSelectPaintType('screeding')}
+                    onClick={() => {
+                      if (!isPrep) handleSelectPaintType(prepKeys[0]);
+                    }}
                     className={`px-4 py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
-                      paintType === 'screeding'
+                      isPrep
                         ? 'bg-amber-700 text-white shadow-xs'
                         : 'text-slate-700 hover:text-slate-900'
                     }`}
@@ -231,36 +235,11 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                     Order Screeding &amp; Putty
                   </button>
                 </div>
+                )}
               </div>
 
-              {paintType === 'screeding' ? (
-                <div className="p-4 sm:p-5 rounded-xl border border-slate-900 bg-slate-900 text-white shadow-md">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <p className="text-[11px] font-mono text-amber-400 font-semibold">
-                        SELECTED CATEGORY · WALL PREPARATION &amp; SKIMMING
-                      </p>
-                      <span className="text-base font-bold">{PAINT_FINISHES.screeding.name}</span>
-                    </div>
-                    <PaintBucket className="w-5 h-5 shrink-0 text-amber-400" />
-                  </div>
-                  <p className="text-xs text-stone-300 mt-2 leading-relaxed">
-                    {PAINT_FINISHES.screeding.shortNote}
-                  </p>
-                  <div className="mt-4 pt-3 border-t border-slate-800 text-xs font-mono grid grid-cols-2 gap-3 text-amber-300">
-                    <div className="flex flex-col sm:flex-row sm:justify-between tabular-nums">
-                      <span>4L Plastic Bucket:</span>
-                      <span className="font-bold">{formatNaira(PAINT_FINISHES.screeding.prices['4L'])}</span>
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:justify-between tabular-nums">
-                      <span>20L Plastic Bucket:</span>
-                      <span className="font-bold">{formatNaira(PAINT_FINISHES.screeding.prices['20L'])}</span>
-                    </div>
-                  </div>
-                </div>
-              ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {PAINT_ORDER_KEYS.filter((k) => k !== 'screeding').map((key) => {
+                  {(isPrep ? prepKeys : paintKeys).map((key) => {
                     const spec = PAINT_FINISHES[key];
                     const isSelected = paintType === key;
                     return (
@@ -310,7 +289,6 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                     );
                   })}
                 </div>
-              )}
 
               <div className="mt-4 pt-4 border-t border-stone-200 text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span>
@@ -330,12 +308,12 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
             {/* 2. Color & Shade / Screeding Grade Specification */}
             <div className="bg-white border border-stone-200 rounded-xl p-5 sm:p-6">
               <h2 className="text-base font-bold text-slate-900 mb-1">
-                {paintType === 'screeding'
+                {isPrep
                   ? '02. Screeding & Putty Grade / Finish Specification'
                   : '02. Color & Shade Specification'}
               </h2>
               <p className="text-xs text-slate-500 mb-4">
-                {paintType === 'screeding'
+                {isPrep
                   ? 'Select your preferred Grone Global Screeding & Putty grade below or type any custom wall preparation specification.'
                   : 'Type your exact Color & Shade name/code below or click any Grone Global Paints architectural swatch helper.'}
               </p>
@@ -357,7 +335,7 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                     value={colorSpec}
                     onChange={(e) => setColorSpec(e.target.value)}
                     placeholder={
-                      paintType === 'screeding'
+                      isPrep
                         ? 'Enter screeding putty grade (e.g. Ultra-White Interior Acrylic Putty GP-INT)'
                         : 'Enter exact Color & Shade (e.g. Warm Alabaster GR-101, Brilliant White, or custom RAL code)'
                     }
@@ -366,7 +344,7 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                 </div>
               </div>
 
-              {paintType === 'screeding' ? (
+              {isPrep ? (
                 <>
                   <p className="text-xs font-semibold text-slate-700 mb-2.5">
                     Select Grone Global Screeding &amp; Putty Grade (Click to Apply):
@@ -448,14 +426,9 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                 {(['4L', '20L'] as BucketSizeKey[]).map((sizeKey) => {
                   const active = bucketSize === sizeKey;
                   const price = currentPaintSpec.prices[sizeKey];
-                  const coverageArea =
-                    paintType === 'screeding'
-                      ? sizeKey === '4L'
-                        ? 'Covers ~4–5 m² (2 skim coats)'
-                        : 'Covers ~18–22 m² (2 skim coats)'
-                      : sizeKey === '4L'
-                      ? 'Covers ~48–55 m²'
-                      : 'Covers ~240–280 m²';
+                  const coverageArea = `Covers ~${Math.round(
+                    currentPaintSpec.estimatorCoverageM2PerLitre * (sizeKey === '4L' ? 4 : 20)
+                  )} m² per coat`;
                   return (
                     <button
                       key={sizeKey}

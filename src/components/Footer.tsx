@@ -1,7 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Send } from 'lucide-react';
 import { NavView, SubdivisionMode, BRAND_LOGO_URL, PAINTS_SECTION_LINKS } from '../data/groneData';
-import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL } from '../config/contactConfig';
+import { COMPANY_ADDRESS, COMPANY_EMAIL, COMPANY_PHONE_DISPLAY, COMPANY_PHONE_TEL, SOCIAL_LINKS } from '../config/contactConfig';
 
 interface FooterProps {
   onNavigate: (view: NavView) => void;
@@ -41,6 +41,22 @@ export const Footer: React.FC<FooterProps> = ({
               Parent company of <strong className="text-white">Grone Global Paints</strong> and{' '}
               <strong className="text-white">General Contracting &amp; International Procurement</strong>.
             </p>
+            {SOCIAL_LINKS.length > 0 && (
+              <ul className="flex flex-wrap gap-2.5" aria-label="Grone Global on social media">
+                {SOCIAL_LINKS.map(({ label, url }) => (
+                  <li key={label}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center px-3.5 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-200 hover:text-white hover:border-slate-500 transition-colors"
+                    >
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           {/* Grone Global Paints */}
