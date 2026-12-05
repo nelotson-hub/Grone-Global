@@ -17,14 +17,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 20
+      - name: Set up Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
         run: npm install
+
+      # Admin edits from /admin land on main. A bad edit fails here (and again in the build),
+      # so production-build and the live site keep the last good version.
+      - name: Check content and estimator
+        run: node src/data/paintEstimator.check.ts
 
       - name: Build production bundle
         run: npm run build
@@ -35,4 +40,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: production-build
           publish_dir: ./dist
-          force_orphan: true
+          # No force_orphan: Hostinger's Git deploy pulls this branch, and a rewritten history can make that pull fail.
+          commit_message: ${{ github.event.head_commit.message }}

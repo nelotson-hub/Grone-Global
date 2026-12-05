@@ -1,0 +1,150 @@
+# Grone Global website admin (Sveltia CMS) — opens at https://gronegloballtd.com/admin/
+# Every save is a commit to the main branch on GitHub. The GitHub Action then checks the content,
+# rebuilds the site and Hostinger publishes it (about 2–5 minutes). A save that fails the content check
+# is not published: the live site keeps its last good version.
+#
+# Each JSON file is ONE entry below: saving an entry rewrites the whole file, so every field in the
+# file must be listed here or it would be lost. Keep this in step with src/content/schema.ts.
+
+backend:
+  name: github
+  repo: nelotson-hub/Grone-Global
+  branch: main
+  commit_messages:
+    update: 'Admin: update {{slug}}'
+
+site_url: https://gronegloballtd.com
+display_url: https://gronegloballtd.com
+logo:
+  src: /icon-512.png
+
+media_folder: public/uploads
+public_folder: /uploads
+
+# Phone photos are converted to WebP and shrunk in the browser before upload, so the site stays fast.
+media_libraries:
+  all:
+    max_file_size: 15728640 # 15 MB before conversion
+    transformations:
+      raster_image:
+        format: webp
+        quality: 80
+        width: 1600
+        height: 1600
+
+collections:
+  - name: content
+    label: Website content
+    files:
+      - name: site
+        label: Homepage text, contact details & social links
+        file: src/content/site.json
+        format: json
+        fields:
+          - name: contact
+            label: Contact details (footer, quote section, order page, Google listing)
+            widget: object
+            fields:
+              - name: phoneDisplay
+                label: Phone number (as shown on the site)
+                widget: string
+                hint: 'Example: +234 814 765 0319'
+              - name: whatsappNumber
+                label: WhatsApp number for orders and quotes
+                widget: string
+                hint: 'Digits only, with country code, no + or spaces. Example: 2348147650319'
+                pattern: ['^\d{8,15}$', 'Digits only, 8–15 of them, e.g. 2348147650319']
+              - name: whatsappLink
+                label: WhatsApp Business chat link
+                widget: string
+                hint: 'The wa.me link from WhatsApp Business, e.g. https://wa.me/message/QCYVYDS3JX2TO1'
+                pattern: ['^https://wa\.me/', 'Must start with https://wa.me/']
+              - name: email
+                label: Email address
+                widget: string
+                pattern: ['^[^\s@]+@[^\s@]+\.[^\s@]+$', 'Enter a valid email address']
+              - { name: streetAddress, label: Street address, widget: string, hint: 'Example: Obama Liquid, Alakahia' }
+              - { name: city, label: City, widget: string }
+              - { name: state, label: State, widget: string, hint: 'Without the word "State", e.g. Rivers' }
+          - name: social
+            label: Social media links (leave empty until the account exists — empty links are hidden)
+            widget: object
+            fields:
+              - { name: instagram, label: Instagram link, widget: string, required: false, pattern: ['^https://', 'Paste the full link starting with https://'] }
+              - { name: facebook, label: Facebook link, widget: string, required: false, pattern: ['^https://', 'Paste the full link starting with https://'] }
+              - { name: tiktok, label: TikTok link, widget: string, required: false, pattern: ['^https://', 'Paste the full link starting with https://'] }
+          - name: hero
+            label: Homepage — top section over the video
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small line above the headline, widget: string }
+              - { name: headline, label: Headline, widget: string }
+              - { name: subheadline, label: Text under the headline, widget: text }
+          - name: lineup
+            label: Homepage — bucket photo section
+            widget: object
+            fields:
+              - { name: photo, label: Photo, widget: image, hint: 'Landscape works best. Phone photos are shrunk automatically.' }
+              - { name: photoAlt, label: Photo description (for Google and blind visitors), widget: string }
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Paragraph, widget: text }
+              - name: points
+                label: Tick-list points
+                widget: list
+                min: 1
+                max: 6
+                field: { name: point, label: Point, widget: string }
+          - name: services
+            label: Homepage — "What we do" section
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small line above the heading, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - name: cards
+                label: Service cards (exactly 3)
+                widget: list
+                min: 3
+                max: 3
+                allow_add: false
+                allow_remove: false
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: body, label: Text, widget: text }
+
+      - name: products
+        label: Products & prices
+        file: src/content/products.json
+        format: json
+        fields:
+          - name: products
+            label: Products
+            label_singular: Product
+            widget: list
+            min: 1
+            summary: '{{fields.name}} — 4L ₦{{fields.price4L}} · 20L ₦{{fields.price20L}}'
+            hint: 'The order here is the order on the website. Product names must be different from each other.'
+            fields:
+              - { name: name, label: Product name, widget: string }
+              - name: category
+                label: Category (catalog tab)
+                widget: select
+                options: ['Interior Finishes', 'Exterior & Weather', 'Surface Prep']
+                hint: 'Surface Prep products get putty grades instead of colour swatches on the order page.'
+              - { name: hidden, label: Hide this product from the website, widget: boolean, default: false, required: false }
+              - { name: price4L, label: Price for 4L bucket (₦), widget: number, value_type: int, min: 1 }
+              - { name: price20L, label: Price for 20L bucket (₦), widget: number, value_type: int, min: 1 }
+              - { name: subtitle, label: Subtitle, widget: string }
+              - { name: shortNote, label: Short description (catalog and order page), widget: text }
+              - { name: description, label: Long description, widget: text }
+              - { name: coveragePerLitre, label: Coverage (as shown), widget: string, hint: 'Example: 10–12 m² per litre (2 coats)' }
+              - name: estimatorCoverageM2PerLitre
+                label: Coverage for the estimator (m² per litre, ONE coat)
+                widget: number
+                value_type: float
+                min: 0.1
+                hint: 'Use the low end to be safe. Example: 10'
+              - { name: dryingTime, label: Drying time, widget: string }
+              - { name: sheenLevel, label: Finish / sheen, widget: string }
+              - { name: scrubResistance, label: Durability, widget: string }
+              - { name: applicationAreas, label: Where to use it, widget: text }
