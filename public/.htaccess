@@ -5,5 +5,13 @@
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 </IfModule>
 
-# The app has no page URLs (everything lives on /), so unknown addresses get a real 404, not a copy of the homepage
+# Only real files and the page folders (about/, services/, ...) exist, so unknown addresses get a real 404
 ErrorDocument 404 /404.html
+
+# Pages, sitemap, robots and admin settings: browsers must check for a new version every visit,
+# so admin edits and deploys show up straight away. Hashed /assets files and photos keep normal caching.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|xml|txt|yml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
