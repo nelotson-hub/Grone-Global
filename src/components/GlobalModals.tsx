@@ -1600,11 +1600,11 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 </p>
               </div>
               <div>
-                <h3 className="font-bold text-slate-900">2. Paint Orders, Custom Shades &amp; Bank Transfer Settlement</h3>
+                <h3 className="font-bold text-slate-900">2. Paint Orders, Custom Shades &amp; Payment</h3>
                 <p className="mt-1">
-                  All direct paint orders placed via the <strong>Grone Global Paints</strong> portal are settled
-                  exclusively via corporate bank transfer to the designated <strong>Grone Global Ltd</strong> bank
-                  account and verified via receipt upload. Custom-tinted shades (Emulsion, Acrylic, Silk, or Oil Paint in
+                  Paint orders placed on this website are sent to <strong>Grone Global Paints</strong> on WhatsApp. Our
+                  team confirms stock and sends the official <strong>Grone Global Ltd</strong> payment details there;
+                  only pay into an account given to you by our team. Custom-tinted shades (Emulsion, Acrylic, Silk, or Oil Paint in
                   4L or 20L plastic buckets) enter production immediately upon payment verification.
                 </p>
               </div>
@@ -1632,7 +1632,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 <h3 className="font-bold text-slate-900">1. Data Collection &amp; Purpose (NDPR Compliance)</h3>
                 <p className="mt-1">
                   <strong>Grone Global Ltd</strong> collects customer names, delivery addresses, phone numbers,
-                  email addresses, and bank transfer receipt uploads strictly for order fulfillment, dispatch routing,
+                  email addresses and the order details you send us strictly for order fulfillment, dispatch routing,
                   and contracting project administration across <strong>Grone Global Paints</strong> and{' '}
                   <strong>Grone Global Ltd General Contracting Subdivision</strong>.
                 </p>
@@ -1640,9 +1640,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
               <div>
                 <h3 className="font-bold text-slate-900">2. Payment Verification Security</h3>
                 <p className="mt-1">
-                  We do not collect or store credit card numbers or online banking passwords on this portal. All
-                  payments are processed directly through your bank via transfer to <strong>Grone Global Ltd</strong>{' '}
-                  and verified by our accounts team using your uploaded receipt image or link.
+                  We do not collect or store card numbers or online banking passwords on this website. Payments are
+                  made by bank transfer to <strong>Grone Global Ltd</strong> using the details our team sends you after
+                  confirming your order, and are verified by our accounts team.
                 </p>
               </div>
               <div>

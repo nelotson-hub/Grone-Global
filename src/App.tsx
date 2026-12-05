@@ -509,7 +509,6 @@ export default function App() {
         {activeView === 'order' && (
           <OrderPaintFlow
             initialPaintType={selectedOrderPaintType}
-            onOrderComplete={() => handleTriggerConfirmation(true)}
             onOpenInstallmentModal={() => setInstallmentModalOpen(true)}
             onOpenContactModal={handleOpenContactModal}
           />
