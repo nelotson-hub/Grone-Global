@@ -209,7 +209,7 @@ export const ContactUsModal: React.FC<ContactModalProps> = ({
       looksLikeUrl ||
       !/^[A-Za-z0-9\s,.\-\/#]+$/.test(trimmedAddress)
     ) {
-      errors.address = 'Please enter a valid home or site address (e.g. 14 Admiralty Way, Lekki, Lagos).';
+      errors.address = 'Please enter a valid home or site address (e.g. 12 Ikwerre Road, Port Harcourt).';
     }
 
     if (!trimmedMessage) {
@@ -473,7 +473,7 @@ export const ContactUsModal: React.FC<ContactModalProps> = ({
                 disabled={isSubmitting}
                 value={address}
                 onChange={(e) => handleAddressChange(e.target.value)}
-                placeholder="e.g. 14 Admiralty Way, Lekki, Lagos"
+                placeholder="e.g. 12 Ikwerre Road, Port Harcourt"
                 className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60 ${
                   fieldErrors.address ? 'border-red-500 focus:border-red-600' : 'border-stone-300 focus:border-amber-700'
                 }`}

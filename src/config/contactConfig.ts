@@ -9,11 +9,11 @@ export const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 export const WHATSAPP_NUMBER = '2348147650319';
 export const WHATSAPP_BUSINESS_LINK = 'https://wa.me/message/QCYVYDS3JX2TO1';
 
-// Shown in the footer and the Paints quote section. Confirm the address is real before launch.
-export const COMPANY_ADDRESS = 'Plot 14B Industrial Estate Layout, Lekki-Epe Expressway, Lagos, Nigeria (Grone Global Ltd Complex)';
+// Shown in the footer and the Paints quote section. Keep in step with the LocalBusiness schema in index.html.
+export const COMPANY_ADDRESS = 'Obama Liquid, Alakahia, Port Harcourt, Rivers State, Nigeria';
 export const COMPANY_PHONE_DISPLAY = '+234 814 765 0319';
 export const COMPANY_PHONE_TEL = '+2348147650319';
-export const COMPANY_EMAIL = 'info@groneglobal.com';
+export const COMPANY_EMAIL = 'gronegloballtd@gmail.com';
 
 export function buildWhatsAppUrl(message?: string): string {
   if (!message) return WHATSAPP_BUSINESS_LINK;

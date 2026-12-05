@@ -17,9 +17,9 @@ export const PAGES: SitePage[] = [
     path: '/',
     view: 'home',
     subdivision: 'paints',
-    title: 'Paint Manufacturer in Lagos, Nigeria | Grone Global Paints',
+    title: 'Paint Manufacturer in Port Harcourt | Grone Global Paints',
     description:
-      'Factory-direct emulsion, silk, acrylic, oil paint and screeding putty in 4L and 20L buckets. Bulk supply across Nigeria, custom tinting and professional painting.',
+      'Factory-direct emulsion, silk, acrylic, oil paint and screeding putty from Port Harcourt in 4L and 20L buckets. Bulk supply nationwide and professional painting.',
   },
   {
     path: '/contracting/',
