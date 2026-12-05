@@ -57,13 +57,6 @@ export interface ScreedingGradeOption {
   usage: string;
 }
 
-export interface DeliveryZone {
-  id: string;
-  name: string;
-  eta: string;
-  fee: number;
-}
-
 export interface OrderCartItem {
   id: string;
   paintType: PaintTypeKey;
@@ -222,15 +215,6 @@ export const CURATED_SWATCHES: ColorSwatch[] = [
   { code: 'GR-415', name: 'Deep Obsidian Navy', hex: '#1E293B', family: 'Cool Slates', recommendedFinish: 'Acrylic / Oil' },
   { code: 'GR-502', name: 'Sovereign Gold Ochre', hex: '#C6922C', family: 'Heritage Accents', recommendedFinish: 'Silk / Acrylic' },
   { code: 'GR-600', name: 'Brilliant Pure White', hex: '#FFFFFF', family: 'Architectural Neutrals', recommendedFinish: 'All Finishes' },
-];
-
-export const DELIVERY_ZONES: DeliveryZone[] = [
-  { id: 'lagos-mainland', name: 'Lagos Mainland (Ikeja, Surulere, Yaba, Festac)', eta: '24–48 Hours Dispatch', fee: 4500 },
-  { id: 'lagos-island', name: 'Lagos Island (Victoria Island, Ikoyi, Lekki, Ajah)', eta: '24–48 Hours Dispatch', fee: 6000 },
-  { id: 'ogun-southwest', name: 'Ogun & Southwest Corridor (Abeokuta, Ibadan, Mowe)', eta: '2–3 Working Days', fee: 7500 },
-  { id: 'abuja-fct', name: 'Abuja FCT (Maitama, Wuse, Gwarinpa, Lugbe)', eta: '2–4 Working Days', fee: 9500 },
-  { id: 'port-harcourt', name: 'Port Harcourt & South-South Industrial Hub', eta: '3–4 Working Days', fee: 11000 },
-  { id: 'nationwide', name: 'Nationwide Heavy Haulage / Bulk Estate Delivery', eta: '3–5 Working Days', fee: 15000 },
 ];
 
 export const PAINTS_SERVICES = [

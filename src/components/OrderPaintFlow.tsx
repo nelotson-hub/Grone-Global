@@ -21,7 +21,6 @@ import {
   PAINT_ORDER_KEYS,
   CURATED_SWATCHES,
   SCREEDING_GRADES,
-  DELIVERY_ZONES,
   PaintTypeKey,
   BucketSizeKey,
   OrderCartItem,
@@ -60,7 +59,6 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
   const [bucketSize, setBucketSize] = useState<BucketSizeKey>('20L');
   const [quantity, setQuantity] = useState<number>(4);
   const [additionalItems, setAdditionalItems] = useState<OrderCartItem[]>([]);
-  const [deliveryZoneId, setDeliveryZoneId] = useState<string>(DELIVERY_ZONES[0].id);
   const [deliveryAddress, setDeliveryAddress] = useState<string>('');
   const [neededDate, setNeededDate] = useState<string>(todayStr);
   const [step1Error, setStep1Error] = useState<string>('');
@@ -90,10 +88,7 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
   );
 
   const totalPaintCost = currentItemSubtotal + additionalSubtotal;
-  const selectedZone =
-    DELIVERY_ZONES.find((z) => z.id === deliveryZoneId) || DELIVERY_ZONES[0];
-  const deliveryFee = selectedZone.fee;
-  const grandTotal = totalPaintCost + deliveryFee;
+  const grandTotal = totalPaintCost; // no delivery fee is charged
 
   const handleSelectPaintType = (key: PaintTypeKey) => {
     setPaintType(key);
@@ -721,29 +716,11 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                   05. Delivery Location &amp; 06. Delivery Schedule
                 </h2>
                 <p className="text-xs text-slate-500">
-                  Select your logistics zone and provide your complete site or residence delivery address.
+                  Tell us where and when to deliver your order.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="delivery-zone-select" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Delivery Logistics Zone *
-                  </label>
-                  <select
-                    id="delivery-zone-select"
-                    value={deliveryZoneId}
-                    onChange={(e) => setDeliveryZoneId(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-stone-50 border border-stone-300 rounded-lg text-slate-900 focus:outline-none focus:border-amber-700"
-                  >
-                    {DELIVERY_ZONES.map((zone) => (
-                      <option key={zone.id} value={zone.id}>
-                        {zone.name} — {formatNaira(zone.fee)} ({zone.eta})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
                 <div>
                   <label htmlFor="needed-date-input" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     06. When do you need it? *
@@ -829,12 +806,6 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                 <span>Paint Subtotal</span>
                 <span className="font-mono font-semibold text-slate-900 tabular-nums">
                   {formatNaira(totalPaintCost)}
-                </span>
-              </div>
-              <div className="flex justify-between text-slate-600">
-                <span>Delivery Fee ({selectedZone.name.split('(')[0].trim()})</span>
-                <span className="font-mono font-semibold text-slate-900 tabular-nums">
-                  {formatNaira(deliveryFee)}
                 </span>
               </div>
               <div className="flex justify-between text-xs text-slate-500">
@@ -929,15 +900,6 @@ export const OrderPaintFlow: React.FC<OrderPaintFlowProps> = ({
                   <span>Paint Cost Subtotal</span>
                   <span className="font-mono font-semibold text-slate-900 tabular-nums">
                     {formatNaira(totalPaintCost)}
-                  </span>
-                </div>
-
-                <div className="pt-2 flex justify-between text-xs text-slate-600">
-                  <span>
-                    Calculated Delivery Fee ({selectedZone.name})
-                  </span>
-                  <span className="font-mono font-semibold text-slate-900 tabular-nums">
-                    {formatNaira(deliveryFee)}
                   </span>
                 </div>
 
