@@ -208,6 +208,9 @@ export const PaintsHomeView: React.FC<PaintsHomeViewProps> = ({ onOrderPaint }) 
             <img
               src={IMAGES.paintProductLineup}
               alt="Grone Global Paints Emulsion, Acrylic, Screeding Paste, Oil Paint and Silk buckets in front of the production line"
+              width={938}
+              height={1080}
+              loading="lazy"
               decoding="async"
               className="absolute inset-0 w-full h-full object-cover object-[center_75%]"
             />

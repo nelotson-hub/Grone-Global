@@ -76,7 +76,7 @@ export interface OrderCartItem {
 }
 
 export const BRAND_LOGO_URL =
-  '/assets/aistudio/WhatsApp_Image_2026-11-24_at_7.20.10_AM_db21d7fa.jpeg';
+  '/assets/grone-logo.webp';
 
 export const IMAGES = {
   heroPaintShowcase: heroPaintShowcaseImg,

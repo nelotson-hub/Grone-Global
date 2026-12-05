@@ -28,7 +28,30 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking the first paint -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <!-- Organization, not LocalBusiness: LocalBusiness needs the real street address, which is not confirmed yet -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Grone Global Ltd",
+      "alternateName": "Grone Global Paints",
+      "url": "https://gronegloballtd.com/",
+      "logo": "https://gronegloballtd.com/icon-512.png",
+      "image": "https://gronegloballtd.com/og-image.jpg",
+      "description": "Paint manufacturer in Nigeria: emulsion, silk, acrylic, oil paint and screeding putty in 4L and 20L buckets, nationwide bulk supply and professional painting. Also general contracting and international procurement.",
+      "telephone": "+2348147650319",
+      "areaServed": "NG",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+2348147650319",
+        "contactType": "sales",
+        "areaServed": "NG",
+        "availableLanguage": "English"
+      }
+    }
+    </script>
   </head>
   <body class="bg-[#FAF8F5] text-slate-900 antialiased selection:bg-amber-700 selection:text-white">
     <!-- Google Tag Manager (noscript) -->
