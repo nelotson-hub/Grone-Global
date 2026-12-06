@@ -3,9 +3,9 @@ import site from '../content/site.json';
 import { phoneTel } from '../content/schema';
 
 // Frontend-only submission endpoint (no backend server required).
-// Replace YOUR_WEB3FORMS_ACCESS_KEY with your live key from https://web3forms.com
+// Web3Forms key registered to gronegloballtd@gmail.com (public by design: it can only send submissions to that inbox)
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-export const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+export const WEB3FORMS_ACCESS_KEY = 'dadb50d9-5a49-41b4-9e8c-eb53bbf4959d';
 
 // The Business short link is for plain chats; the number is for pre-filled messages
 // (wa.me/message/ links cannot carry pre-filled text).
