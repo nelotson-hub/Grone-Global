@@ -43,7 +43,7 @@ Prices change, so always use these pages for current prices rather than any figu
 
 - Address: ${c.streetAddress}, ${c.city}, ${c.state} State, Nigeria
 - Phone: ${c.phoneDisplay}
-- WhatsApp: ${c.whatsappLink}
+- WhatsApp: +${c.whatsappNumber} (chat link: ${c.whatsappLink})
 - Email: ${c.email}
 - Opening hours: ${c.hours}
 - Website: ${url('/')}
