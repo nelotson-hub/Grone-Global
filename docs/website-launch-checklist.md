@@ -29,7 +29,8 @@ Each item says how to check it. Items marked **(GG)** are mistakes we actually f
 
 ### A3. Pages and structure (SEO)
 - [ ] **(GG) Every page has its own web address** (`/about/`, `/services/`…), not one address with screens swapped by JavaScript.
-- [ ] Each page has a unique `<title>` (50–60 characters, service + city) and meta description (~150–160 characters).
+- [ ] **(GG) The page HTML contains the real content**, not an empty `<div id="root">`. Use *View source* (not Inspect): the H1, H2s, text and images with `alt` must be there. React/Vite sites need prerendering at build time. Free SEO audits and many crawlers don't run JavaScript.
+- [ ] Each page has a unique `<title>` (45–61 characters, service + city) and meta description (120–151 characters). Put a length check in the build so edits can't drift over.
 - [ ] **(GG) Page headings use the words customers search for** ("Paint manufacturer in Port Harcourt"), not slogans.
 - [ ] Main menu and footer use real `<a href>` links between pages.
 - [ ] `canonical` tag on every page, pointing at the https, non-www address.

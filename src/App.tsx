@@ -37,11 +37,11 @@ import {
 } from './components/GlobalModals';
 import { Footer } from './components/Footer';
 
-export default function App() {
+export default function App({ path = window.location.pathname }: { path?: string }) {
   const [subdivision, setSubdivision] = useState<SubdivisionMode>(
-    () => pageForPath(window.location.pathname).subdivision ?? 'paints'
+    () => pageForPath(path).subdivision ?? 'paints'
   );
-  const [activeView, setActiveView] = useState<NavView>(() => pageForPath(window.location.pathname).view);
+  const [activeView, setActiveView] = useState<NavView>(() => pageForPath(path).view);
   const [selectedOrderPaintType, setSelectedOrderPaintType] = useState<PaintTypeKey>(DEFAULT_PAINT_KEY);
   const [isReloadingHome, setIsReloadingHome] = useState<boolean>(false);
   const [homeKey, setHomeKey] = useState<number>(1);

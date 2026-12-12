@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { estimatePaint } from './paintEstimator.ts';
 import { validateContent, productKey } from '../content/schema.ts';
+import { PAGES } from './pages.ts';
 
 // 100 m2 at 10 m2/L (emulsion), 2 coats -> 20 L -> exactly one 20L bucket
 assert.deepEqual(estimatePaint(100, 10, 2), { litres: 20, buckets20: 1, buckets4: 0 });
@@ -35,4 +36,10 @@ assert.ok(bad({ social: { instagram: 'instagram.com/grone' } }, products), 'soci
 assert.ok(bad({ photos: { ...site.photos, globalShippingDock: '' } }, products), 'photo removed');
 assert.equal(productKey('Screeding & Putty'), 'screeding-putty');
 
-console.log('estimatePaint and content checks: all passed');
+// Search snippets: titles up to 61 characters, descriptions 120–151 (what SEO audits flag)
+for (const p of PAGES) {
+  assert.ok(p.title.length <= 61, `${p.path} title is ${p.title.length} characters`);
+  assert.ok(p.description.length >= 120 && p.description.length <= 151, `${p.path} description is ${p.description.length} characters`);
+}
+
+console.log('estimatePaint, content and page-tag checks: all passed');

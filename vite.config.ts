@@ -18,6 +18,7 @@ const readContent = () => {
 function contentFiles(): Plugin {
   return {
     name: 'grone-content',
+    apply: (_config, env) => !env.isSsrBuild,
     buildStart() {
       const {site, products} = readContent();
       const errors = validateContent(site, products);
@@ -77,7 +78,7 @@ function contentFiles(): Plugin {
 function pageFiles(): Plugin {
   return {
     name: 'grone-page-files',
-    apply: 'build',
+    apply: (_config, env) => env.command === 'build' && !env.isSsrBuild,
     closeBundle() {
       const dist = path.resolve(__dirname, 'dist');
       const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');

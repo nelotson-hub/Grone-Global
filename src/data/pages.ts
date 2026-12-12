@@ -6,8 +6,8 @@ export interface SitePage {
   path: string;
   view: 'home' | 'about' | 'services' | 'order';
   subdivision?: 'paints' | 'contracting'; // only for the two home pages
-  title: string; // aim for 60 characters or fewer
-  description: string; // aim for 160 characters or fewer
+  title: string; // 61 characters or fewer (checked by src/data/paintEstimator.check.ts)
+  description: string; // 120–151 characters (checked by src/data/paintEstimator.check.ts)
 }
 
 export const SITE_URL = 'https://gronegloballtd.com';
@@ -19,29 +19,29 @@ export const PAGES: SitePage[] = [
     subdivision: 'paints',
     title: 'Paint Manufacturer in Port Harcourt | Grone Global Paints',
     description:
-      'Factory-direct emulsion, silk, acrylic, oil paint and screeding putty from Port Harcourt in 4L and 20L buckets. Bulk supply nationwide and professional painting.',
+      'Factory-direct emulsion, silk, acrylic, oil paint and screeding putty from Port Harcourt, in 4L and 20L buckets. Bulk supply across Nigeria.',
   },
   {
     path: '/contracting/',
     view: 'home',
     subdivision: 'contracting',
-    title: 'Procurement from China & Construction in Nigeria | Grone Global',
+    title: 'China Procurement & Construction in Nigeria | Grone Global',
     description:
-      'Electric cars, e-bikes, solar and industrial equipment sourced in China and delivered to your door, plus building construction and civil works across Nigeria.',
+      'Electric cars, e-bikes, solar and industrial equipment sourced in China and delivered to you, plus building construction across Nigeria.',
   },
   {
     path: '/about/',
     view: 'about',
-    title: 'About Grone Global Ltd | Nigerian Paint & Construction Company',
+    title: 'About Grone Global Ltd | Paint Manufacturer & Contractor',
     description:
-      'Grone Global Ltd makes paint in its own Nigerian factory and runs a general contracting and international procurement division. Meet the company behind Grone Global Paints.',
+      'Grone Global Ltd makes paint in its own Port Harcourt factory and runs general contracting and international procurement across Nigeria.',
   },
   {
     path: '/services/',
     view: 'services',
     title: 'Painting, Paint Supply & Construction Services | Grone Global',
     description:
-      'Paint production and custom tinting, nationwide bulk paint supply, professional painting and screeding, building construction and international procurement in Nigeria.',
+      'Paint production and tinting, bulk paint supply, professional painting and screeding, building construction and procurement in Nigeria.',
   },
   {
     path: '/order-paint/',
