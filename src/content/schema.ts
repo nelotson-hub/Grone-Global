@@ -31,6 +31,7 @@ export interface SiteContent {
     streetAddress: string;
     city: string;
     state: string;
+    hours: string;
   };
   social: { instagram?: string; facebook?: string; tiktok?: string };
   hero: { eyebrow: string; headline: string; subheadline: string };
@@ -62,6 +63,7 @@ export function validateContent(site: SiteContent, products: ProductEntry[]): st
   text(c.streetAddress, 'Street address');
   text(c.city, 'City');
   text(c.state, 'State');
+  text(c.hours, 'Opening hours');
   for (const [k, v] of Object.entries(site.social ?? {})) {
     if (v && !/^https:\/\//.test(v)) errors.push(`${k} link must start with https://`);
   }

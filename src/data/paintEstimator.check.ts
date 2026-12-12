@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { estimatePaint } from './paintEstimator.ts';
 import { validateContent, productKey } from '../content/schema.ts';
-import { PAGES } from './pages.ts';
+import { PAGES, SITE_URL } from './pages.ts';
+import { buildLlmsTxt } from '../content/llms.ts';
 
 // 100 m2 at 10 m2/L (emulsion), 2 coats -> 20 L -> exactly one 20L bucket
 assert.deepEqual(estimatePaint(100, 10, 2), { litres: 20, buckets20: 1, buckets4: 0 });
@@ -42,4 +43,12 @@ for (const p of PAGES) {
   assert.ok(p.description.length >= 120 && p.description.length <= 151, `${p.path} description is ${p.description.length} characters`);
 }
 
-console.log('estimatePaint, content and page-tag checks: all passed');
+// llms.txt: links every page, carries the real contact details, and never repeats prices
+const llms = buildLlmsTxt(site, products, SITE_URL);
+assert.ok(llms.startsWith('# Grone Global Ltd\n\n> '), 'llms.txt starts with name and summary');
+for (const p of PAGES) assert.ok(llms.includes(`](${SITE_URL}${p.path})`), `llms.txt links ${p.path}`);
+for (const v of [site.contact.phoneDisplay, site.contact.email, site.contact.hours]) assert.ok(llms.includes(v), `llms.txt has ${v}`);
+assert.ok(!/₦|NGN|\d,\d{3}/.test(llms), 'llms.txt must not contain prices');
+assert.ok(!buildLlmsTxt(site, products.map((p: object, i: number) => ({ ...p, hidden: i === 0 })), SITE_URL).includes(products[0].name.toLowerCase()), 'hidden products left out');
+
+console.log('estimatePaint, content, page-tag and llms.txt checks: all passed');

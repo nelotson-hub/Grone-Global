@@ -89,6 +89,7 @@ Each item says how to check it. Items marked **(GG)** are mistakes we actually f
 - [ ] `/sitemap.xml` is live, lists every page with `lastmod`, and is returned as XML, not the homepage.
 - [ ] Schema (JSON-LD) in the page head: `LocalBusiness` (or a closer type) with the real address, phone, email, hours, logo and social links. Use `Organization` only until the address is confirmed.
 - [ ] Schema passes the **Rich Results Test** (search.google.com/test/rich-results).
+- [ ] `/llms.txt` is live: business name, a plain one-paragraph summary (what you do, who for, where), then sections linking the pages that answer customers' questions (products and prices, services, payment options, about, contact). Point to pages for prices; don't copy prices into the file. Generate it from the site's content so it can't go stale.
 
 ### B4. Google accounts (decide the owner account first)
 - [ ] **(GG) One Google account owns everything** for the client: Search Console, Tag Manager, Analytics and Business Profile. Write down which account it is.

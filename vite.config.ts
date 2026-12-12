@@ -5,6 +5,7 @@ import fs from 'fs';
 import {defineConfig, type Plugin} from 'vite';
 import {PAGES, SITE_URL} from './src/data/pages';
 import {validateContent, phoneTel, type ProductEntry, type SiteContent} from './src/content/schema';
+import {buildLlmsTxt} from './src/content/llms';
 
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -98,6 +99,8 @@ function pageFiles(): Plugin {
         fs.mkdirSync(dir, {recursive: true});
         fs.writeFileSync(path.join(dir, 'index.html'), html);
       }
+      const {site, products} = readContent();
+      fs.writeFileSync(path.join(dist, 'llms.txt'), buildLlmsTxt(site, products, SITE_URL));
       // shortcut: lastmod is the build date for every page, upgrade to per-page dates if pages start changing separately
       const urls = PAGES.map((p) => `  <url><loc>${SITE_URL}${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
       fs.writeFileSync(
