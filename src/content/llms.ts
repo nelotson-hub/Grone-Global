@@ -4,6 +4,8 @@
 // Prices are deliberately left out: the file points to the pages where current prices live.
 import type { ProductEntry, SiteContent } from './schema.ts';
 
+const SOCIAL_LABELS: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok' };
+
 export function buildLlmsTxt(site: SiteContent, products: ProductEntry[], siteUrl: string): string {
   const c = site.contact;
   const url = (path: string) => `${siteUrl}${path}`;
@@ -47,5 +49,5 @@ Prices change, so always use these pages for current prices rather than any figu
 - Email: ${c.email}
 - Opening hours: ${c.hours}
 - Website: ${url('/')}
-${social.map(([name, link]) => `- ${name[0].toUpperCase()}${name.slice(1)}: ${link}`).join('\n')}${social.length ? '\n' : ''}`;
+${social.map(([name, link]) => `- ${SOCIAL_LABELS[name] ?? name}: ${link}`).join('\n')}${social.length ? '\n' : ''}`;
 }
