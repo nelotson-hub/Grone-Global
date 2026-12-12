@@ -67,6 +67,7 @@ collections:
               - { name: streetAddress, label: Street address, widget: string, hint: 'Example: Obama Liquid, Alakahia' }
               - { name: city, label: City, widget: string }
               - { name: state, label: State, widget: string, hint: 'Without the word "State", e.g. Rivers' }
+              - { name: hours, label: Opening hours, widget: string, hint: 'Plain words, e.g. Monday to Saturday, 8:00am to 6:00pm. Closed on Sunday. Keep it the same as your Google Business Profile.' }
           - name: social
             label: Social media links (leave empty until the account exists — empty links are hidden)
             widget: object
